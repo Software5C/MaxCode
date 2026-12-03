@@ -1,25 +1,27 @@
 <?php
 class ConfigBD
 {
-	function getConexion()
-	{
+    public function getConexion()
+    {
+        $servidor = "aws-1-us-west-2.pooler.supabase.com";
+        $puerto = "6543";
+        $basedatos = "postgres";
+        $usuario = "postgres.ycridjxdybxdmloefgse";
+        $contrasenia = "Pichin1810_"; // Reemplaza [YOUR-DATABASE-PASSWORD]
 
-		$servidor = "localhost"; 
-		$basedatos = "accesolab";
-		$usuario = "root";
-		$contrasenia = "Admin123!";
-        
-		try {
-            $conexionMysqli = new mysqli($servidor, $usuario, $contrasenia, $basedatos);
-            if ($conexionMysqli->connect_errno) {
-                echo "Falló la conexión con MySQL: (" . $conexionMysqli->connect_errno . ") " . $conexionMysqli->connect_error;
-                throw new exception ('No se pudo generar conexión con la base de datos de trayectoria.');
-            } else {
-                $conexionMysqli->set_charset("utf8");
-                return $conexionMysqli;
-            }
-        } catch (Exception $e) {
-            throw $e;
+        $dsn = "pgsql:host={$servidor};port={$puerto};dbname={$basedatos};sslmode=require";
+
+        try {
+            $conexionPdo = new PDO($dsn, $usuario, $contrasenia, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ]);
+
+            $conexionPdo->exec("SET NAMES 'UTF8'");
+            return $conexionPdo;
+        } catch (PDOException $e) {
+            throw new Exception("Error al conectar con Supabase (PostgreSQL): " . $e->getMessage());
         }
     }
 }
