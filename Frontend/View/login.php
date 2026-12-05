@@ -12,8 +12,7 @@ unset($_SESSION['flash_error']);
   <link rel="stylesheet" href="../public/css/itesi_styles.css">
 </head>
 <body>
-  <form role="form" action="../Acceso.php" method="POST">
-    <div class="login-wrapper">
+  <div class="login-wrapper">
       <div class="login-card">
         <div class="login-header">
           <img src="../resources/logo_equipo.png" alt="Logo del sistema" class="login-logo">
@@ -26,7 +25,7 @@ unset($_SESSION['flash_error']);
             <div class="alert alert-error"><?php echo htmlspecialchars($error); ?></div>
           <?php endif; ?>
 
-          <form action="/../Controller/FrontController.php" method="POST">
+          <form action="../Controller/FrontController.php?accion=login" method="POST">
             <input type="hidden" name="accion" value="login">
 
             <div class="form-group">
@@ -52,7 +51,6 @@ unset($_SESSION['flash_error']);
         </div>
       </div>
     </div>
-  </form>
   
 
 </body>

@@ -1,10 +1,10 @@
 <?php
-include_once("/../Model/AsignacionTicket.php");
-include_once("/../Model/Rol.php");
-include_once("/../Model/ServicioNotificacion.php");
-include_once("/../Model/Ticket.php");
-include_once("/../Model/Ubicacion.php");
-include_once("/../Model/Usuario.php");
+require_once __DIR__ . '/../Model/AsignacionTicket.php';
+require_once __DIR__ . '/../Model/Rol.php';
+require_once __DIR__ . '/../Model/ServicioNotificacion.php';
+require_once __DIR__ . '/../Model/Ticket.php';
+require_once __DIR__ . '/../Model/Ubicacion.php';
+require_once __DIR__ . '/../Model/Usuario.php';
 
 class BackController {
     public $objAsignacionTicket;
@@ -14,5 +14,29 @@ class BackController {
     public $objUbicacion;
     public $objUsuario;
 
-    
+    public function validarUsuario($correo, $password){
+        try {
+            $this->objUsuario = new Usuario();
+            $this->objUsuario->iniciarSesion($correo, $password);
+            
+            return true;
+        }
+        catch (Exception $e)
+        {
+            $this->objUsuario = null;
+            echo $e;
+        }
+    }
+
+    public function instanciarRolUsuario($idRol){
+        $this->objRol = new Rol($idRol);
+    }
+
+    public function obtenerUsuario(){
+        return $this->objUsuario->returnData();
+    }
+
+    public function obtenerRol(){
+        return $this->objRol->returnData();
+    }
 }

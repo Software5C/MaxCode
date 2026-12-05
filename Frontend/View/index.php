@@ -1,7 +1,9 @@
 <?php
 session_start();
-$nombre_usuario = $_SESSION['nombre'] ?? 'ROMAN GONZALEZ GARCIA';
-$rol_usuario = $_SESSION['rol'] ?? 'ADMINISTRADOR / DESARROLLO';
+$id_usuario = $_SESSION["idUsuario"] ?? 8;
+$nombre_usuario = $_SESSION['nombre'] ?? 'Roman Gonzalez Garcia';
+$rol_usuario = $_SESSION['rol'] ?? 'Administrador';
+
 $iniciales = substr(preg_replace('/[^A-Z]/', '', $nombre_usuario), 0, 2) ?: 'RG';
 ?>
 <!DOCTYPE html>

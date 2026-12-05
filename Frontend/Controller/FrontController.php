@@ -1,10 +1,7 @@
 <?php
 session_start();
 
-$rutaBackController = __DIR__ . '/../../Backend/Controller/BackController.php';
-if (file_exists($rutaBackController)) {
-    include_once($rutaBackController);
-}
+require_once __DIR__ . '/../../Backend/Controller/BackController.php';
 
 class FrontController
 {
@@ -12,11 +9,9 @@ class FrontController
 
     public function __construct()
     {
-        if (class_exists('BackController')) {
-            $this->objBackController = new BackController();
-        }
+        $this->objBackController = new BackController();
     }
-
+    
     public function procesarPeticion()
     {
         $accion = $_POST['accion'] ?? $_GET['accion'] ?? '';
@@ -42,26 +37,37 @@ class FrontController
                 exit;
         }
     }
+    
 
     private function login()
     {
         $correo = trim($_POST['correo'] ?? '');
-        $password = $_POST['password'] ?? '';
+        $contrasena = $_POST['password'] ?? '';
 
-        if ($correo === '' || $password === '') {
+        if ($correo === '' || $contrasena === '') {
             $_SESSION['flash_error'] = 'Ingresa tu correo institucional y contraseña.';
             header('Location: ../View/login.php');
             exit;
         }
 
-        // Cuando Usuario::iniciarSesion() esté implementado en Backend/Model/Usuario.php,
-        // aquí se validará contra Supabase (PostgreSQL).
-        $_SESSION['usuario_correo'] = $correo;
-        $_SESSION['nombre'] = strtoupper(explode('@', $correo)[0]);
-        $_SESSION['rol'] = 'USUARIO ITESI';
-
-        header('Location: ../View/index.php');
-        exit;
+        if($this->objBackController->validarUsuario($correo, $contrasena)){
+            $data = $this->objBackController->obtenerUsuario();
+            if($data['idUsuario']>0){
+                $this->objBackController->instanciarRolUsuario($data['idRol']);
+                
+                $_SESSION["idUsuario"] = $data['idUsuario'];
+                $_SESSION["nombre"] = $data['nombre'];
+                $_SESSION["rol"] = $this->objBackController->obtenerRol()['nombreRol'];
+                header('Location: ../View/index.php');
+            }else{
+                $_SESSION["idUsuario"] = null;
+                $_SESSION["nombre"] = null;
+                $_SESSION["rol"] = null;
+                $_SESSION['flash_error'] = 'No se encontro el usuario. Por favor asegurate de ingresar correctamente los datos o de crear un usuario';
+                header('Location: ../View/login.php');
+            }
+        }
+            
     }
 
     private function logout()

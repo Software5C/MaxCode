@@ -1,5 +1,5 @@
 <?php
-class Ticket{
+class ServicioNotificacion{
     private $servidorSMTP;
     private $conexion; // para la db
 
