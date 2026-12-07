@@ -2,6 +2,10 @@
 session_start();
 $error = $_SESSION['flash_error'] ?? null;
 unset($_SESSION['flash_error']);
+
+$_SESSION["idUsuario"] = 8;
+  $_SESSION['nombre'] = 'Roman Gonzalez Garcia';
+  $_SESSION['rol'] = 'Administrador';
 ?>
 <!DOCTYPE html>
 <html lang="es">

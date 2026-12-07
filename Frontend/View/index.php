@@ -1,5 +1,8 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 $id_usuario = $_SESSION["idUsuario"] ?? 8;
 $nombre_usuario = $_SESSION['nombre'] ?? 'Roman Gonzalez Garcia';
 $rol_usuario = $_SESSION['rol'] ?? 'Administrador';
