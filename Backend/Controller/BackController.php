@@ -65,10 +65,10 @@ class BackController {
         return $this->objTicket->cantidadTotalTickets();
     }
 
-    public function obtenerTicketsTodos(){
+    public function obtenerTicketsTodos($idUsuario){
         // aprovechando pues de una vez voy declarando el objeto para los tickets
         $this->objTicket = new Ticket();
-        return $this->objTicket->obtenerTicketsTodos();
+        return $this->objTicket->obtenerTicketsTodos($idUsuario);
     }
 
     public function obtenerDatosUbicacion(){

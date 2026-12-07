@@ -209,8 +209,8 @@ class FrontController
     }
 
 
-    public function obtenerTicketsTodos(){
-        return $this->objBackController->obtenerTicketsTodos();
+    public function obtenerTicketsTodos($idUsuario){
+        return $this->objBackController->obtenerTicketsTodos($idUsuario);
     }
 
     public function obtenerDatosUbicacion(){

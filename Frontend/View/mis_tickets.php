@@ -9,7 +9,7 @@ $exito = $_SESSION['flash_exito'] ?? null;
 $objFrontController = new FrontController();
 unset($_SESSION['flash_exito']);
 
-$consultaTickets = $objFrontController->obtenerTicketsTodos();
+$consultaTickets = $objFrontController->obtenerTicketsTodos($_SESSION["idUsuario"]);
 $ubicaciones = $objFrontController->obtenerDatosUbicacion();
 if (count($consultaTickets) > 0) {
   foreach ($consultaTickets as $row) {

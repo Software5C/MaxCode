@@ -106,10 +106,17 @@ class Ticket{
         }
     }
 
-    public function obtenerTicketsTodos(){
+    public function obtenerTicketsTodos($idUsuario){
         try {
-            $this->conexion->query = "SELECT *
+            if (isset($idUsuario) && $idUsuario > 0){
+                $this->conexion->query = "SELECT *
+                FROM public.ticket WHERE id_usuario = '{$idUsuario}' ORDER BY id_ticket ASC";
+            }
+            else{
+                $this->conexion->query = "SELECT *
                 FROM public.ticket ORDER BY id_ticket ASC";
+            }
+            
 
             $resultado = $this->conexion->consultarDatos();
             $filas = $resultado ? $resultado->fetchAll() : [];
