@@ -1,9 +1,5 @@
 <?php
 session_start();
-$_SESSION["idUsuario"] = 8;
-$_SESSION['nombre'] = 'Roman Gonzalez Garcia';
-$_SESSION['rol'] = 'Administrador';
-
 $id_usuario = $_SESSION["idUsuario"] ?? 8;
 $nombre_usuario = $_SESSION['nombre'] ?? 'Roman Gonzalez Garcia';
 $rol_usuario = $_SESSION['rol'] ?? 'Administrador';
