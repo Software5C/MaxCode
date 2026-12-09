@@ -17,7 +17,7 @@ $permisosPorRol = [
         'panel_mantenimiento.php',
         'historial.php',
     ],
-    'Jefe de Mantenimiento' => [
+    'Jefe de Recursos Materiales' => [
         'reportar_falla.php',
         'mis_tickets.php',
         'panel_jefe.php',
