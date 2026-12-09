@@ -9,7 +9,7 @@ class ServicioNotificacion
 
     public function __construct()
     {
-        $this->apiKey          = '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';
+        $this->apiKey = getenv('BREVO_API_KEY') ?: '';
         $this->remitenteCorreo = 'serviciomantenimientomaxcode@gmail.com';
         $this->remitenteNombre = 'Sistema de Mantenimiento';
         $this->conexion        = new conexion();
