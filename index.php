@@ -9,6 +9,9 @@ $aula     = trim((string) ($_GET['aula'] ?? ''));
 if ($edificio !== '' && $aula !== '') {
     $_SESSION['edificio'] = $edificio;
     $_SESSION['aula']     = $aula;
+    $_SESSION["idUsuario"] = 10;
+    $_SESSION['nombre'] = 'Banda Medina Andrei Sebastian';
+    $_SESSION['rol'] = 'Estudiante';
 }
 
 header('Location: ./Frontend/View/login.php');
