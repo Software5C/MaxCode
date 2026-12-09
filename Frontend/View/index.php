@@ -3,9 +3,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$id_usuario = $_SESSION["idUsuario"] ?? 8;
-$nombre_usuario = $_SESSION['nombre'] ?? 'Roman Gonzalez Garcia';
-$rol_usuario = $_SESSION['rol'] ?? 'Administrador';
+$id_usuario = $_SESSION["idUsuario"] ?? '10';
+$nombre_usuario = $_SESSION['nombre'] ?? 'Banda Medina Andrei Sebastian';
+$rol_usuario = $_SESSION['rol'] ?? 'Estudiante';
 
 $iniciales = substr(preg_replace('/[^A-Z]/', '', $nombre_usuario), 0, 2) ?: 'RG';
 
@@ -17,7 +17,7 @@ $permisosPorRol = [
         'panel_mantenimiento.php',
         'historial.php',
     ],
-    'Jefe de Mantenimiento' => [
+    'Jefe de Recursos Materiales' => [
         'reportar_falla.php',
         'mis_tickets.php',
         'panel_jefe.php',
@@ -27,7 +27,6 @@ $permisosPorRol = [
     'Tecnico Mantenimiento' => [
         'reportar_falla.php',
         'mis_tickets.php',
-        'panel_jefe.php',
         'panel_mantenimiento.php',
         'historial.php',
     ],

@@ -10,7 +10,7 @@ $error = $_SESSION['flash_error'] ?? null;
 unset($_SESSION['flash_exito'], $_SESSION['flash_error']);
 
 $objFrontController = new FrontController();
-$consultaTickets = $objFrontController->obtenerTicketsEstadoTerminado(false);
+$consultaTickets = $objFrontController->obtenerTicketsEstadoTerminado(false, null);
 $consultaUbicaciones = $objFrontController->obtenerDatosUbicacion();
 $consultaUsuarios = $objFrontController->obtenerNombresUsuarios();
 $consultaTecnicos = $objFrontController->obtenerTecnicos();

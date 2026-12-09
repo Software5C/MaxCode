@@ -6,7 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 require_once __DIR__ . '/../Controller/FrontController.php';
 
 $objFrontController = new FrontController();
-$consultaTickets = $objFrontController->obtenerTicketsEstadoTerminado(true);
+$consultaTickets = $objFrontController->obtenerTicketsEstadoTerminado(true, null);
 $consultaUbicaciones = $objFrontController->obtenerDatosUbicacion();
 $consultaTecnicos = $objFrontController->obtenerTecnicos();
 
@@ -15,8 +15,8 @@ if (count($consultaTickets) > 0) {
   foreach ($consultaTickets as $row) {
     $idUbi = (int) ($row['id_ubicacion'] ?? 0);
     $ubiData = $consultaUbicaciones[$idUbi] ?? ['edificio' => '', 'aula' => ''];
-    $idTecnico = $objFrontController->obtenerTecnicoPorTicket($row['id_ticket']);
-    $nombreTecnico = $consultaTecnicos[$idTecnico]['nombre'];
+    $idTecnico = (int) ($objFrontController->obtenerTecnicoPorTicket($row['id_ticket']) ?? 0);
+    $nombreTecnico = $consultaTecnicos[$idTecnico]['nombre'] ?? 'Sin asignar';
 
     $historial_tickets[] = [
       //'id_ticket'       => $row['id_ticket'],

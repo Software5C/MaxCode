@@ -1,30 +1,15 @@
 <?php
 
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
-
-// Ajusta esta ruta según dónde pusiste la carpeta PHPMailer
-require_once __DIR__ . '/../libs/PHPMailer/src/Exception.php';
-require_once __DIR__ . '/../libs/PHPMailer/src/PHPMailer.php';
-require_once __DIR__ . '/../libs/PHPMailer/src/SMTP.php';
-
 class ServicioNotificacion
 {
-    private $servidorSMTP;
-    private $puertoSMTP;
-    private $cifradoSMTP;
-    private $usuarioSMTP;
-    private $contrasenaSMTP;
+    private $apiKey;
     private $remitenteCorreo;
     private $remitenteNombre;
     private $conexion;
 
-    public function __construct( ) {
-        $this->servidorSMTP    = 'smtp.gmail.com';
-        $this->puertoSMTP      = 587;
-        $this->cifradoSMTP     = 'tls';
-        $this->usuarioSMTP     = 'serviciomantenimientomaxcode@gmail.com';
-        $this->contrasenaSMTP  = 'kokj tcyi gkev ljhm';
+    public function __construct()
+    {
+        $this->apiKey = getenv('BREVO_API_KEY') ?: '';
         $this->remitenteCorreo = 'serviciomantenimientomaxcode@gmail.com';
         $this->remitenteNombre = 'Sistema de Mantenimiento';
         $this->conexion        = new conexion();
@@ -85,27 +70,51 @@ class ServicioNotificacion
 
     private function enviar($destinoCorreo, $destinoNombre, $asunto, $cuerpoHtml)
     {
-        $mail = new PHPMailer(true);
+        $payload = json_encode([
+            'sender' => [
+                'name'  => $this->remitenteNombre,
+                'email' => $this->remitenteCorreo,
+            ],
+            'to' => [
+                [
+                    'email' => $destinoCorreo,
+                    'name'  => $destinoNombre,
+                ],
+            ],
+            'subject'     => $asunto,
+            'htmlContent' => $cuerpoHtml,
+        ]);
 
-        $mail->isSMTP();
-        $mail->Host       = $this->servidorSMTP;
-        $mail->SMTPAuth   = true;
-        $mail->Username   = $this->usuarioSMTP;
-        $mail->Password   = $this->contrasenaSMTP;
-        $mail->Port       = $this->puertoSMTP;
-        $mail->SMTPSecure = ($this->cifradoSMTP === 'ssl')
-            ? PHPMailer::ENCRYPTION_SMTPS
-            : PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->CharSet    = 'UTF-8';
+        if ($payload === false) {
+            throw new Exception('No se pudo codificar el payload JSON para Brevo.');
+        }
 
-        $mail->setFrom($this->remitenteCorreo, $this->remitenteNombre);
-        $mail->addAddress($destinoCorreo, $destinoNombre);
+        $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+        curl_setopt_array($ch, [
+            CURLOPT_POST           => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 15,
+            CURLOPT_HTTPHEADER     => [
+                'accept: application/json',
+                'api-key: ' . $this->apiKey,
+                'content-type: application/json',
+            ],
+            CURLOPT_POSTFIELDS     => $payload,
+        ]);
 
-        $mail->isHTML(true);
-        $mail->Subject = $asunto;
-        $mail->Body    = $cuerpoHtml;
-        $mail->AltBody = strip_tags(str_replace(['<br>', '<br/>', '<br />'], "\n", $cuerpoHtml));
+        $respuesta = curl_exec($ch);
+        $errorCurl = curl_error($ch);
+        $httpCode  = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
 
-        return $mail->send();
+        if ($errorCurl !== '') {
+            throw new Exception('Error cURL al enviar correo con Brevo: ' . $errorCurl);
+        }
+
+        if ($httpCode < 200 || $httpCode >= 300) {
+            throw new Exception("Error API Brevo (HTTP {$httpCode}): {$respuesta}");
+        }
+
+        return true;
     }
 }

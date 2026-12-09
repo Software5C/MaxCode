@@ -31,44 +31,48 @@ class Ubicacion{
     }
 
 
-    public function obtenerId($intento = 1)
-    {
-        try {
-            $edificioEsc = str_replace("'", "''", $this->edificio);
-            $edificioEsc = "Edificio ".$edificioEsc;
-            $aulaEsc = str_replace("'", "''", $this->aula);
-            $qrEsc = str_replace("'", "''", $this->qrUrl);
+    public function obtenerId($dataUbicacion = [], $intento = 1)
+{
+    try {
+        $edRaw = trim($dataUbicacion['edificio'] ?? $this->edificio ?? '');
+        $auRaw = trim($dataUbicacion['aula'] ?? $this->aula ?? '');
 
-            $this->conexion->query = "SELECT id_ubicacion
-                FROM public.ubicacion
-                WHERE edificio = '{$edificioEsc}'
-                  AND aula = '{$aulaEsc}'
-                LIMIT 1";
-
-            $resultado = $this->conexion->consultarDatos();
-            $fila = $resultado ? $resultado->fetch() : false;
-
-            if ($fila['id_ubicacion'] > 0) {
-                $this->idUbicacion = (int) $fila['id_ubicacion'];
-                return $this->idUbicacion;
-            }
-
-            if ($intento > 2) {
-                throw new Exception("No se pudo obtener ni crear el id_ubicacion para {$this->edificio} - {$this->aula}.");
-            }
-
-            $qrEsc = 'maxcode.itesi.mx/qr/'.$aulaEsc;
-
-            $this->conexion->query = "INSERT INTO public.ubicacion (edificio, aula, qr_url)
-                VALUES ('{$edificioEsc}', '{$aulaEsc}', '{$qrEsc}')";
-
-            $this->conexion->realizarOperacion();
-
-            return $this->obtenerId($intento + 1);
-        } catch (Exception $x) {
-            throw $x;
+        $edificioEsc = str_replace("'", "''", $edRaw);
+        if ($edificioEsc !== '' && !str_starts_with($edificioEsc, 'Edificio ')) {
+            $edificioEsc = 'Edificio ' . $edificioEsc;
         }
+        $aulaEsc = str_replace("'", "''", $auRaw);
+
+        $this->conexion->query = "SELECT id_ubicacion
+            FROM public.ubicacion
+            WHERE edificio = '{$edificioEsc}'
+              AND aula = '{$aulaEsc}'
+            LIMIT 1";
+
+        $resultado = $this->conexion->consultarDatos();
+        $fila = $resultado ? $resultado->fetch() : false;
+
+        if (is_array($fila) && isset($fila['id_ubicacion']) && (int)$fila['id_ubicacion'] > 0) {
+            $this->idUbicacion = (int) $fila['id_ubicacion'];
+            return $this->idUbicacion;
+        }
+
+        if ($intento > 2) {
+            throw new Exception("No se pudo obtener ni crear el id_ubicacion para {$edRaw} - {$auRaw}.");
+        }
+
+        $qrEsc = str_replace("'", "''", 'maxcode.itesi.mx/qr/' . $auRaw);
+
+        $this->conexion->query = "INSERT INTO public.ubicacion (edificio, aula, qr_url)
+            VALUES ('{$edificioEsc}', '{$aulaEsc}', '{$qrEsc}')";
+
+        $this->conexion->realizarOperacion();
+
+        return $this->obtenerId($dataUbicacion, $intento + 1);
+    } catch (Exception $x) {
+        throw $x;
     }
+}
 
     public function obtenerDatosUbicacion() {
         try {

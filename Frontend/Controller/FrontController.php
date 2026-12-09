@@ -118,13 +118,15 @@ class FrontController
 
         $dataForaneas = [
             'idUsuario' => $_SESSION["idUsuario"],
-            'idUbicacion' => $this->objBackController->obtenerIdUbicacion()
+            'idUbicacion' => $this->objBackController->obtenerIdUbicacion($dataUbicacion)
         ];
 
         $this->objBackController->instanciarTicket($dataTicket, $dataForaneas);
         
 
         $_SESSION['flash_exito'] = "Reporte registrado correctamente con el folio #{$folioGenerado}.";
+        $_SESSION['edificio'] = '';
+        $_SESSION['aula']     = '';
         header('Location: ../View/mis_tickets.php');
         exit;
     }
@@ -179,8 +181,8 @@ class FrontController
         return $this->objBackController->obtenerTicketsTodos($idUsuario);
     }
 
-    public function obtenerTicketsEstadoTerminado($estado){
-        return $this->objBackController->obtenerTicketsEstadoTerminado($estado);
+    public function obtenerTicketsEstadoTerminado($estado, $idUsuario){
+        return $this->objBackController->obtenerTicketsEstadoTerminado($estado, $idUsuario);
     }
 
     public function obtenerDatosUbicacion(){
