@@ -8,8 +8,8 @@ $error = $_SESSION['flash_error'] ?? null;
 unset($_SESSION['flash_error']);
 
 // Lectura directa de parámetros QR desde PHP (ej. reportar_falla.php?edificio=D&aula=D-201)
-$qr_edificio = $_GET['edificio'] ?? '';
-$qr_aula = $_GET['aula'] ?? '';
+$qr_edificio = $_SESSION['edificio'] ?? '';
+$qr_aula = $_SESSION['aula'] ?? '';
 $edificios = ['A' => 'Edificio A', 'B' => 'Edificio B', 'C' => 'Edificio C', 'D' => 'Edificio D', 'E' => 'Edificio E', 'Sistemas' => 'Sistemas'];
 ?>
 <!DOCTYPE html>

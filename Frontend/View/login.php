@@ -1,11 +1,11 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 $error = $_SESSION['flash_error'] ?? null;
 unset($_SESSION['flash_error']);
 
-$_SESSION["idUsuario"] = 8;
-  $_SESSION['nombre'] = 'Roman Gonzalez Garcia';
-  $_SESSION['rol'] = 'Administrador';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -47,11 +47,6 @@ $_SESSION["idUsuario"] = 8;
             </button>
           </form>
 
-          <div style="margin-top: 18px; text-align: center;">
-            <a href="index.php" style="font-size: 13px; color: var(--itesi-navy); text-decoration: none; font-weight: 600;">
-              Entrar al menú principal (Vista previa) →
-            </a>
-          </div>
         </div>
       </div>
     </div>

@@ -3,9 +3,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$id_usuario = $_SESSION["idUsuario"] ?? 8;
+$id_usuario = $_SESSION["idUsuario"] ?? '8';
 $nombre_usuario = $_SESSION['nombre'] ?? 'Roman Gonzalez Garcia';
-$rol_usuario = $_SESSION['rol'] ?? 'Administrador';
+$rol_usuario = $_SESSION['rol'] ?? 'ADMINISTRADOR';
 
 $iniciales = substr(preg_replace('/[^A-Z]/', '', $nombre_usuario), 0, 2) ?: 'RG';
 
