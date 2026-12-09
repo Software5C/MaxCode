@@ -181,8 +181,8 @@ class FrontController
         return $this->objBackController->obtenerTicketsTodos($idUsuario);
     }
 
-    public function obtenerTicketsEstadoTerminado($estado){
-        return $this->objBackController->obtenerTicketsEstadoTerminado($estado);
+    public function obtenerTicketsEstadoTerminado($estado, $idUsuario){
+        return $this->objBackController->obtenerTicketsEstadoTerminado($estado, $idUsuario);
     }
 
     public function obtenerDatosUbicacion(){

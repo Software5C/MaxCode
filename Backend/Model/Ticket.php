@@ -152,23 +152,31 @@ class Ticket{
         }
     }
 
-    public function obtenerTicketsEstadoTerminado($estado){
+    public function obtenerTicketsEstadoTerminado($estado, $idTecnico)
+    {
         try {
-            $operador = ($estado == 'Terminado') ? "=" : "<>";
-            $this->conexion->query = "SELECT *
-                FROM public.ticket WHERE estado {$operador} 'Terminado' ORDER BY id_ticket ASC";
-            
+            $operador = ($estado) ? '=' : '<>';
+
+            if (isset($idTecnico) && $idTecnico > 0) {
+                $this->conexion->query = "SELECT DISTINCT t.*
+                    FROM public.ticket t
+                    INNER JOIN public.asignacion_ticket a
+                        ON t.id_ticket = a.id_ticket
+                    WHERE t.estado {$operador} 'Terminado'
+                    AND a.id_usuario = {$idTecnico}
+                    ORDER BY t.id_ticket ASC";
+            } else {
+                $this->conexion->query = "SELECT *
+                    FROM public.ticket
+                    WHERE estado {$operador} 'Terminado'
+                    ORDER BY id_ticket ASC";
+            }
 
             $resultado = $this->conexion->consultarDatos();
             $filas = $resultado ? $resultado->fetchAll() : [];
 
-            if (count($filas) > 0) {
-                return $filas;
-            }
-
-            return [];
-        }
-        catch (Exception $x) {
+            return $filas;
+        } catch (Exception $x) {
             throw $x;
         }
     }

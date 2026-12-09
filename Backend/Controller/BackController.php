@@ -122,10 +122,10 @@ class BackController {
         return $this->objTicket->obtenerTicketsTodos($idUsuario);
     }
 
-    public function obtenerTicketsEstadoTerminado($estado){
+    public function obtenerTicketsEstadoTerminado($estado, $idUsuario){
         // aprovechando pues de una vez voy declarando el objeto para los tickets
         $this->objTicket = new Ticket();
-        return $this->objTicket->obtenerTicketsEstadoTerminado($estado);
+        return $this->objTicket->obtenerTicketsEstadoTerminado($estado, $idUsuario);
     }
 
     public function obtenerDatosUbicacion(){
@@ -142,9 +142,7 @@ class BackController {
     }
 
     public function obtenerTecnicos(){
-        if (!($this->objUsuario instanceof Usuario)) {
-            $this->objUsuario = new Usuario();
-        }
+        $this->objUsuario = new Usuario();
         
         return $this->objUsuario->obtenerTecnicos();
     }
