@@ -1,0 +1,55 @@
+.visor-evidencia {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 14, 22, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.visor-evidencia.activo {
+  display: flex;
+}
+
+.visor-evidencia-cuadro {
+  position: relative;
+  width: 92vw;
+  height: 88vh;
+  background: #141923;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.visor-evidencia-cerrar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #e11d48;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.visor-evidencia-cerrar:hover {
+  background: #be123c;
+}
+
+.visor-evidencia-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
