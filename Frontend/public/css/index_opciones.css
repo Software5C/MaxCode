@@ -1,0 +1,20 @@
+.menu-card-disabled {
+  background-color: #eef1f5;
+  border-color: #d6dce5;
+  color: #8c96a6;
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
+  user-select: none;
+  box-shadow: none;
+}
+
+.menu-card-disabled h3,
+.menu-card-disabled p {
+  color: #8c96a6;
+}
+
+.menu-card-disabled .menu-icon {
+  background-color: #dfe4ec;
+  color: #8c96a6;
+}
