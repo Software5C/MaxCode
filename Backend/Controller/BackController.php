@@ -155,8 +155,8 @@ class BackController {
         return $this->objAsignacionTicket->obtenerTecnicoPorTicket($idTicket);
     }
 
-    public function obtenerIdUbicacion(){
-        return $this->objUbicacion->obtenerId();
+    public function obtenerIdUbicacion($dataUbicacion){
+        return $this->objUbicacion->obtenerId($dataUbicacion);
     }
 
 

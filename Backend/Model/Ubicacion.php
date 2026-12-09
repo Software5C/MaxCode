@@ -31,7 +31,7 @@ class Ubicacion{
     }
 
 
-    public function obtenerId($intento = 1)
+    public function obtenerId($dataUbicacion, $intento = 1)
     {
         try {
             $edificioEsc = str_replace("'", "''", $this->edificio);
@@ -64,7 +64,7 @@ class Ubicacion{
 
             $this->conexion->realizarOperacion();
 
-            return $this->obtenerId($intento + 1);
+            $this->obtenerId($dataUbicacion, $intento + 1);
         } catch (Exception $x) {
             throw $x;
         }

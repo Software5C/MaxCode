@@ -118,7 +118,7 @@ class FrontController
 
         $dataForaneas = [
             'idUsuario' => $_SESSION["idUsuario"],
-            'idUbicacion' => $this->objBackController->obtenerIdUbicacion()
+            'idUbicacion' => $this->objBackController->obtenerIdUbicacion($dataUbicacion)
         ];
 
         $this->objBackController->instanciarTicket($dataTicket, $dataForaneas);
