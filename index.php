@@ -12,7 +12,10 @@ if ($edificio !== '' && $aula !== '') {
     $_SESSION["idUsuario"] = 10;
     $_SESSION['nombre'] = 'Banda Medina Andrei Sebastian';
     $_SESSION['rol'] = 'Estudiante';
+    header('Location: ./Frontend/View/reportar_falla.php');
+}else{
+    header('Location: ./Frontend/View/login.php');
 }
 
-header('Location: ./Frontend/View/login.php');
+
 exit;
