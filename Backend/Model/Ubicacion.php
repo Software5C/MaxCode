@@ -46,7 +46,7 @@ class Ubicacion{
                 LIMIT 1";
 
             $resultado = $this->conexion->consultarDatos();
-            $fila = $resultado ? $resultado->fetch() : false;
+            $fila = $resultado ? $resultado->fetch() : 0;
 
             if ($fila['id_ubicacion'] > 0) {
                 $this->idUbicacion = (int) $fila['id_ubicacion'];
