@@ -27,7 +27,6 @@ $permisosPorRol = [
     'Tecnico Mantenimiento' => [
         'reportar_falla.php',
         'mis_tickets.php',
-        'panel_jefe.php',
         'panel_mantenimiento.php',
         'historial.php',
     ],
