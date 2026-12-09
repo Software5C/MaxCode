@@ -125,6 +125,8 @@ class FrontController
         
 
         $_SESSION['flash_exito'] = "Reporte registrado correctamente con el folio #{$folioGenerado}.";
+        $_SESSION['edificio'] = '';
+        $_SESSION['aula']     = '';
         header('Location: ../View/mis_tickets.php');
         exit;
     }
