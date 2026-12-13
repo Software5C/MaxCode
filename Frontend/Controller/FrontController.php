@@ -114,7 +114,13 @@ class FrontController
             'edificio' => $edificio,
             'aula' => $edificio."-".$aula
         ];
-        $this->objBackController->instanciarUbicacion($dataUbicacion);
+
+        $dataQR = [
+            'edificio' => $edificio,
+            'aula' => $aula
+        ];
+
+        $this->objBackController->instanciarUbicacion($dataUbicacion, $dataQR);
 
         $dataForaneas = [
             'idUsuario' => $_SESSION["idUsuario"],

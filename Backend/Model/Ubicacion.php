@@ -3,11 +3,11 @@ class Ubicacion{
     private $idUbicacion, $edificio, $aula, $qrUrl;
     private $conexion; // para la db
 
-    public function __construct($data = []) {
+    public function __construct($data = [], $dataQR) {
         $this->conexion = new conexion();
         $this->edificio = trim($data['edificio'] ?? '');
         $this->aula = trim($data['aula'] ?? '');
-        $this->qrUrl = 'maxcode.itesi.mx/qr/' . $this->aula;
+        $this->qrUrl = 'https://maxcode-plataforma-web-de-gestion-de.onrender.com/?edificio=' . $dataQR['edificio'] . '&aula=' . $dataQR['aula'];
     }
 
 
