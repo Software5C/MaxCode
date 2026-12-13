@@ -7,7 +7,9 @@ class Ubicacion{
         $this->conexion = new conexion();
         $this->edificio = trim($data['edificio'] ?? '');
         $this->aula = trim($data['aula'] ?? '');
-        $this->qrUrl = 'https://maxcode-plataforma-web-de-gestion-de.onrender.com/?edificio=' . $dataQR['edificio'] . '&aula=' . $dataQR['aula'];
+        $ed = $dataQR['edificio'] ?? '';
+        $au = $dataQR['aula'] ?? '';
+        $this->qrUrl = 'https://maxcode-plataforma-web-de-gestion-de.onrender.com/?edificio=' . $ed . '&aula=' . $au;
     }
 
 
