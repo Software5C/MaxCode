@@ -115,5 +115,21 @@ $edificios = ['A' => 'Edificio A', 'B' => 'Edificio B', 'C' => 'Edificio C', 'D'
     </div>
   </main>
 
+  <script>
+    const inputEvidencia = document.getElementById('evidencia');
+    const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+
+    if (inputEvidencia) {
+      inputEvidencia.addEventListener('change', function () {
+        const archivo = this.files && this.files[0];
+        if (!archivo) return;
+
+        if (archivo.size > MAX_BYTES) {
+          alert('La imagen supera el límite máximo permitido de 5 MB. Selecciona un archivo más ligero.');
+          this.value = '';
+        }
+      });
+    }
+  </script>
 </body>
 </html>
