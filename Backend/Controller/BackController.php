@@ -41,7 +41,7 @@ class BackController {
         $this->objTicket->instanciarTicket($dataTicket, $dataForanea);
     }
 
-    public function instanciarUbicacion($data, $dataQR){
+    public function instanciarUbicacion($data = [], $dataQR = []){
         $this->objUbicacion = new Ubicacion($data, $dataQR);
     }
 

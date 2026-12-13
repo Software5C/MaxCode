@@ -12,7 +12,8 @@ unset($_SESSION['flash_error']);
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar Sesión — Sistema de Mantenimiento | ITESI</title>
+  <title>Iniciar Sesión — Sistema de Mantenimiento</title>
+  <link rel="icon" type="image/png" href="../resources/logo_equipo.png">
   <link rel="stylesheet" href="../public/css/itesi_styles.css">
 </head>
 <body>

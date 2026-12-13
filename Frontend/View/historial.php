@@ -54,7 +54,8 @@ $edificios = ['A' => 'Edificio A', 'B' => 'Edificio B', 'C' => 'Edificio C', 'D'
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Historial de Mantenimiento — Sistema de Mantenimiento | ITESI</title>
+  <title>Historial de Mantenimiento — Sistema de Mantenimiento</title>
+  <link rel="icon" type="image/png" href="../resources/logo_equipo.png">
   <link rel="stylesheet" href="../public/css/itesi_styles.css">
 </head>
 <body>

@@ -52,7 +52,8 @@ $proceso = count(array_filter($tickets_plantel, fn($t) => $t['estado'] === 'En p
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Jefe de Mantenimiento — Sistema de Mantenimiento | ITESI</title>
+  <title>Panel Jefe de Mantenimiento — Sistema de Mantenimiento</title>
+  <link rel="icon" type="image/png" href="../resources/logo_equipo.png">
   <link rel="stylesheet" href="../public/css/itesi_styles.css">
   <link rel="stylesheet" href="../public/css/evidenciaTickets.css">
 </head>

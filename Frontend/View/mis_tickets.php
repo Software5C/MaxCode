@@ -49,7 +49,8 @@ $tickets_filtrados = array_filter($base_tickets, function ($t) use ($filtro_esta
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis Tickets — Sistema de Mantenimiento | ITESI</title>
+  <title>Mis Tickets — Sistema de Mantenimiento</title>
+  <link rel="icon" type="image/png" href="../resources/logo_equipo.png">
   <link rel="stylesheet" href="../public/css/itesi_styles.css">
   <link rel="stylesheet" href="../public/css/evidenciaTickets.css">
 </head>

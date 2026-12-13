@@ -53,7 +53,8 @@ $habHistorial = $puedeAcceder('historial.php');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menú Principal — Sistema de Mantenimiento | ITESI</title>
+  <title>Menú Principal — Sistema de Mantenimiento</title>
+  <link rel="icon" type="image/png" href="../resources/logo_equipo.png">
   <link rel="stylesheet" href="../public/css/itesi_styles.css">
   <link rel="stylesheet" href="../public/css/index_opciones.css">
 </head>

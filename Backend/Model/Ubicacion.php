@@ -3,7 +3,7 @@ class Ubicacion{
     private $idUbicacion, $edificio, $aula, $qrUrl;
     private $conexion; // para la db
 
-    public function __construct($data = [], $dataQR) {
+    public function __construct($data = [], $dataQR = []) {
         $this->conexion = new conexion();
         $this->edificio = trim($data['edificio'] ?? '');
         $this->aula = trim($data['aula'] ?? '');
@@ -61,7 +61,7 @@ class Ubicacion{
             throw new Exception("No se pudo obtener ni crear el id_ubicacion para {$edRaw} - {$auRaw}.");
         }
 
-        $qrEsc = str_replace("'", "''", 'maxcode.itesi.mx/qr/' . $auRaw);
+        $qrEsc = str_replace("'", "''", $this->qrUrl);
 
         $this->conexion->query = "INSERT INTO public.ubicacion (edificio, aula, qr_url)
             VALUES ('{$edificioEsc}', '{$aulaEsc}', '{$qrEsc}')";
